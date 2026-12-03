@@ -24,7 +24,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Add local tap
-        run: brew tap metalsharp/tap "$GITHUB_WORKSPACE"
+        run: |
+          brew tap metalsharp/tap "$GITHUB_WORKSPACE"
+          brew trust --tap metalsharp/tap
 
       - name: Validate cask
         run: |
