@@ -10,12 +10,14 @@ permissions:
 
 jobs:
   cask:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
 
       - name: Add local tap
-        run: brew tap metalsharp/tap "$GITHUB_WORKSPACE"
+        run: |
+          brew tap metalsharp/tap "$GITHUB_WORKSPACE"
+          brew trust --tap metalsharp/tap
 
       - name: Style
         run: brew style Casks/metalsharp.rb

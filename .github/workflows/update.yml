@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   update:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
 
@@ -24,7 +24,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Add local tap
-        run: brew tap metalsharp/tap "$GITHUB_WORKSPACE"
+        run: |
+          brew tap metalsharp/tap "$GITHUB_WORKSPACE"
+          brew trust --tap metalsharp/tap
 
       - name: Validate cask
         run: |
