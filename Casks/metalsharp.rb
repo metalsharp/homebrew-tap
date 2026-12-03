@@ -1,6 +1,6 @@
 cask "metalsharp" do
-  version "1.0.0"
-  sha256 "1be4519b9b18278b396193ade4b74ac256ce7d607a3f971a3d7c3490d79875c5"
+  version "1.8.0"
+  sha256 "fc8766a55f3eb632b7dbc03ce493d89bfc7596a6719580af91fd1c872147d593"
 
   url "https://github.com/metalsharp/MetalSharp/releases/download/v#{version}/MetalSharp-#{version}-arm64.dmg"
   name "MetalSharp"
@@ -17,26 +17,4 @@ cask "metalsharp" do
   depends_on macos: :sonoma
 
   app "MetalSharp.app"
-
-  postflight do
-    app_path = "#{appdir}/MetalSharp.app"
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", app_path]
-    system_command "/usr/bin/codesign",
-                   args: [
-                     "--force",
-                     "--deep",
-                     "--sign", "-",
-                     "--preserve-metadata=entitlements,requirements,flags,runtime",
-                     app_path
-                   ]
-    system_command "/usr/bin/codesign",
-                   args: ["--verify", "--deep", "--strict", app_path]
-  end
-
-  caveats <<~EOS
-    MetalSharp is not notarized. This cask clears downloaded-file attributes,
-    refreshes the app's ad-hoc signature, and verifies that signature after
-    every install or upgrade.
-  EOS
 end
