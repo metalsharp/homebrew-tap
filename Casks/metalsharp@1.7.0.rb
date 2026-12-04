@@ -1,0 +1,20 @@
+cask "metalsharp@1.7.0" do
+  version "1.7.0"
+  sha256 "305ec7b68b2c263c9c4dbcff2e4bfd83ec764ab3b2be7cc3b2315b1666b1e000"
+
+  url "https://github.com/metalsharp/MetalSharp/releases/download/v#{version}/MetalSharp-#{version}-arm64.dmg"
+  name "MetalSharp 1.7.0"
+  desc "Run Windows games through Wine and Metal translation"
+  homepage "https://github.com/metalsharp/MetalSharp"
+
+  livecheck do
+    skip "Pinned to one MetalSharp release"
+  end
+
+  auto_updates true
+  conflicts_with cask: "metalsharp"
+  depends_on arch: :arm64
+  depends_on macos: :sonoma
+
+  app "MetalSharp.app"
+end
