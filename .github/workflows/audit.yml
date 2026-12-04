@@ -20,10 +20,13 @@ jobs:
           brew trust --tap metalsharp/tap
 
       - name: Style
-        run: brew style Casks/metalsharp.rb
+        run: brew style Casks/*.rb
 
       - name: Audit
-        run: brew audit --cask --strict metalsharp/tap/metalsharp
+        run: |
+          for cask in Casks/*.rb; do
+            brew audit --cask --strict "metalsharp/tap/$(basename "$cask" .rb)"
+          done
 
       - name: Verify release metadata
         run: python3 scripts/update-cask.py --check

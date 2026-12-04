@@ -27,21 +27,25 @@ jobs:
         run: |
           brew tap metalsharp/tap "$GITHUB_WORKSPACE"
           brew trust --tap metalsharp/tap
+          # brew tap clones what is committed: audit the casks this run wrote
+          cp Casks/*.rb "$(brew --repository metalsharp/tap)/Casks/"
 
       - name: Validate cask
         run: |
-          brew style Casks/metalsharp.rb
-          brew audit --cask --strict metalsharp/tap/metalsharp
+          brew style Casks/*.rb
+          for cask in Casks/*.rb; do
+            brew audit --cask --strict "metalsharp/tap/$(basename "$cask" .rb)"
+          done
 
       - name: Commit update
         run: |
-          if git diff --quiet -- Casks/metalsharp.rb; then
+          if [ -z "$(git status --porcelain -- Casks)" ]; then
             echo "Cask is already current."
             exit 0
           fi
           version="$(ruby -ne 'puts $1 if $_ =~ /^  version "([^"]+)"$/' Casks/metalsharp.rb)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/metalsharp.rb
+          git add Casks
           git commit -m "Update MetalSharp to ${version}"
           git push
