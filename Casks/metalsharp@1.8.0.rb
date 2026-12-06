@@ -12,7 +12,11 @@ cask "metalsharp@1.8.0" do
   end
 
   auto_updates true
-  conflicts_with cask: "metalsharp"
+  conflicts_with cask: [
+    "metalsharp",
+    "metalsharp-fex",
+    "metalsharp-x86_64",
+  ]
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
