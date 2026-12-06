@@ -4,42 +4,66 @@ Official Homebrew cask for [MetalSharp](https://github.com/metalsharp/MetalSharp
 
 ## Install
 
+MetalSharp comes in two builds of the same `MetalSharp.app`:
+
+| Build | Wine runtime | Install |
+| --- | --- | --- |
+| x86_64 | x86_64 Wine under Rosetta | `brew install --cask metalsharp/tap/metalsharp-x86_64` |
+| FEX | arm64 Wine with FEX | `brew install --cask metalsharp/tap/metalsharp-fex` |
+
+Or let Homebrew choose:
+
 ```bash
 brew install --cask metalsharp/tap/metalsharp
 ```
 
-Homebrew will add this tap automatically and install `MetalSharp.app` in `/Applications`.
-MetalSharp releases are signed with a Developer ID and notarized by Apple, so the cask
-installs the app exactly as released.
-
-## Install a specific version
-
-Each release from 1.0.0 on has its own cask, `metalsharp@<version>`:
+`metalsharp` installs the build this Mac already uses: FEX if MetalSharp's arm64 Wine runtime is the one in
+`~/.metalsharp`, x86_64 if the x86_64 runtime is, and with both there the one MetalSharp is set to use. On a Mac
+that never had MetalSharp it installs the x86_64 build. To choose yourself with this cask, set
+`HOMEBREW_METALSHARP_BUILD` to `fex` or `x86_64`:
 
 ```bash
-brew install --cask metalsharp/tap/metalsharp@1.8.0
+HOMEBREW_METALSHARP_BUILD=fex brew install --cask metalsharp/tap/metalsharp
 ```
 
-`brew search metalsharp/tap/metalsharp@` lists the versions there are. A pinned version and the
-latest (`metalsharp`) are the same app in `/Applications`, so install one or the other: to switch,
-uninstall the one you have first.
+Homebrew adds this tap automatically and installs `MetalSharp.app` in `/Applications`. MetalSharp releases are
+signed with a Developer ID and notarized by Apple, so the casks install the app exactly as released.
+
+The three casks are the same app in `/Applications`, so install one of them. To change build, uninstall the cask
+you have and install the other (your games and settings in `~/.metalsharp` stay):
 
 ```bash
-brew uninstall --cask metalsharp/tap/metalsharp
-brew install --cask metalsharp/tap/metalsharp@1.8.0
+brew uninstall --cask metalsharp/tap/metalsharp-x86_64
+brew install --cask metalsharp/tap/metalsharp-fex
 ```
-
-MetalSharp can update itself in the app. To stay on the pinned version, don't install the updates
-it offers. `brew upgrade` leaves pinned versions alone.
 
 ## Upgrade
 
 ```bash
-brew upgrade --cask --greedy metalsharp/tap/metalsharp
+brew upgrade --cask --greedy
 ```
 
-MetalSharp also updates itself in the app. Because of that, Homebrew skips it in a plain
-`brew upgrade` unless `--greedy` is passed.
+An upgrade keeps your build: `metalsharp-x86_64` and `metalsharp-fex` always take their own, and `metalsharp`
+takes the one in use when the upgrade runs.
+
+MetalSharp also updates itself in the app. Because of that, Homebrew skips it in a plain `brew upgrade` unless
+`--greedy` is passed.
+
+## Install a specific version
+
+Each release from 1.0.0 on has its own casks, `metalsharp@<version>` (x86_64 build) and
+`metalsharp-fex@<version>` (FEX build):
+
+```bash
+brew install --cask metalsharp/tap/metalsharp@1.8.0
+brew install --cask metalsharp/tap/metalsharp-fex@1.8.0
+```
+
+`brew search metalsharp/tap/metalsharp` lists the casks there are. A pinned version is the same app in
+`/Applications` as the latest, so uninstall the cask you have first.
+
+MetalSharp can update itself in the app. To stay on the pinned version, don't install the updates it offers.
+`brew upgrade` leaves pinned versions alone.
 
 ## Uninstall
 
@@ -47,13 +71,16 @@ MetalSharp also updates itself in the app. Because of that, Homebrew skips it in
 brew uninstall --cask metalsharp/tap/metalsharp
 ```
 
-Uninstalling the cask removes the application but intentionally preserves user-owned MetalSharp data under `~/.metalsharp`.
+Use the name of the cask you installed. Uninstalling removes the application but intentionally preserves
+user-owned MetalSharp data under `~/.metalsharp`.
 
 ## Maintenance
 
-`Casks/metalsharp.rb` tracks the latest `metalsharp/MetalSharp` GitHub release, and `Casks/metalsharp@<version>.rb`
-pins one release. A scheduled workflow checks release metadata every six hours. For a new release it updates
-`metalsharp.rb` and adds that release's pinned cask, then commits both after Homebrew style and audit validation.
+`Casks/metalsharp.rb`, `metalsharp-x86_64.rb` and `metalsharp-fex.rb` track the latest `metalsharp/MetalSharp`
+GitHub release; `metalsharp@<version>.rb` and `metalsharp-fex@<version>.rb` pin one release. All of them are
+written by `scripts/update-cask.py`, so change the templates there, not the casks. A scheduled workflow checks
+release metadata every six hours. For a new release it rewrites the latest casks and adds that release's pinned
+casks, then commits them after Homebrew style and audit validation.
 
 To add pinned casks for releases by hand:
 

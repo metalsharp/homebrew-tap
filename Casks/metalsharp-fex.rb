@@ -1,0 +1,24 @@
+cask "metalsharp-fex" do
+  version "1.9.0"
+  sha256 "96b694c51f4276882c0f039aaae557c94fd76ea674d69cb381c7549ee8946997"
+
+  url "https://github.com/metalsharp/MetalSharp/releases/download/v#{version}/MetalSharp-#{version}-arm64-FEX.dmg"
+  name "MetalSharp FEX"
+  desc "Run Windows games through Wine with FEX and Metal translation"
+  homepage "https://github.com/metalsharp/MetalSharp"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  auto_updates true
+  conflicts_with cask: [
+    "metalsharp",
+    "metalsharp-x86_64",
+  ]
+  depends_on arch: :arm64
+  depends_on macos: :sonoma
+
+  app "MetalSharp.app"
+end
