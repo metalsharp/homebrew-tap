@@ -1,6 +1,6 @@
 cask "metalsharp-fex" do
-  version "1.9.0"
-  sha256 "96b694c51f4276882c0f039aaae557c94fd76ea674d69cb381c7549ee8946997"
+  version "1.10.0"
+  sha256 "aade59ffa43ffc5ccb155e92303fc64874b755bf7ce89af4730ae5a9a73f75ee"
 
   url "https://github.com/metalsharp/MetalSharp/releases/download/v#{version}/MetalSharp-#{version}-arm64-FEX.dmg"
   name "MetalSharp FEX"
