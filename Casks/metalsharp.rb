@@ -16,12 +16,12 @@ cask "metalsharp" do
 
   asset = fex ? "arm64-FEX" : "arm64"
 
-  version "1.12.0"
+  version "1.13.0"
 
   if fex
-    sha256 "76caee7ac33d0f508035b0651710beabaf33cb1edba530b2c1e3498021dd9636"
+    sha256 "90c59d7e16c1465c058b99ca3fd5b8fab3a47eb4a4f719bc26e7d48fc0dfde5b"
   else
-    sha256 "0b21834ea1c89eb0501db5b4f787be5c0609b418f45d8faca9947eeba6b70af3"
+    sha256 "a2d23eece0129deb379e2e9e18e54264f6fe9fee6ca2adbf09b9928194d57136"
   end
 
   url "https://github.com/metalsharp/MetalSharp/releases/download/v#{version}/MetalSharp-#{version}-#{asset}.dmg"
