@@ -1,8 +1,8 @@
 class Metalcl < Formula
   desc "OpenCL 3.1 on Metal for Apple silicon Macs"
   homepage "https://github.com/metalsharp/MetalCL"
-  url "https://github.com/metalsharp/MetalCL/releases/download/v1.0.1/metalcl-1.0.1-macos.tar.gz"
-  sha256 "f8d8065274f691ba9a2b9fee68635b05efa4fc89981e1aedabb6965bb086f22a"
+  url "https://github.com/metalsharp/MetalCL/releases/download/v1.0.2/metalcl-1.0.2-macos.tar.gz"
+  sha256 "d16ffa4546bb34b152420d8fb4e8fad4dcd2eb9c86fc1bf5fa3ae4e4a47cd29b"
   license "LGPL-3.0-or-later"
 
   depends_on arch: :arm64
