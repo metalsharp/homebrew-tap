@@ -1,6 +1,6 @@
 # MetalSharp Homebrew Tap
 
-Official Homebrew cask for [MetalSharp](https://github.com/metalsharp/MetalSharp), a macOS application for running Windows games through Wine and Metal translation.
+Official Homebrew casks for [MetalSharp](https://github.com/metalsharp/MetalSharp), a macOS application for running Windows games through Wine and Metal translation, and the formula for [MetalCL](#metalcl).
 
 ## Install
 
@@ -74,6 +74,19 @@ brew uninstall --cask metalsharp/tap/metalsharp
 Use the name of the cask you installed. Uninstalling removes the application but intentionally preserves
 user-owned MetalSharp data under `~/.metalsharp`.
 
+## MetalCL
+
+[MetalCL](https://github.com/metalsharp/MetalCL) is OpenCL 3.1 on Metal, in place of Apple's OpenCL 1.2, for Macs with
+Apple silicon and macOS 15 or later. The formula installs its macOS package:
+
+```bash
+brew install metalsharp/tap/metalcl
+metalcl-run PROGRAM
+```
+
+`metalcl-run` starts a program with MetalCL in place of Apple's OpenCL. For Wine and CrossOver, use the Wine packages
+of the [MetalCL release](https://github.com/metalsharp/MetalCL/releases) instead.
+
 ## Maintenance
 
 `Casks/metalsharp.rb`, `metalsharp-x86_64.rb` and `metalsharp-fex.rb` track the latest `metalsharp/MetalSharp`
@@ -89,3 +102,6 @@ python3 scripts/update-cask.py --version 1.7.0 1.8.0
 ```
 
 `python3 scripts/update-cask.py --check` fails if any cask's version or checksum doesn't match its release.
+
+`Formula/metalcl.rb` is updated by hand for each MetalCL release: its `url` and `sha256`, from the release's
+`SHA256SUMS.txt`.

@@ -32,3 +32,22 @@ jobs:
         run: python3 scripts/update-cask.py --check
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+  formula:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Add local tap
+        run: |
+          brew tap metalsharp/tap "$GITHUB_WORKSPACE"
+          brew trust --tap metalsharp/tap
+
+      - name: Style
+        run: brew style Formula/*.rb
+
+      - name: Audit
+        run: |
+          for formula in Formula/*.rb; do
+            brew audit --formula --strict --online "metalsharp/tap/$(basename "$formula" .rb)"
+          done
