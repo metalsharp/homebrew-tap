@@ -1,6 +1,6 @@
 cask "metalsharp-x86_64" do
-  version "1.13.0"
-  sha256 "a2d23eece0129deb379e2e9e18e54264f6fe9fee6ca2adbf09b9928194d57136"
+  version "1.14.0"
+  sha256 "c8979123de3718a517c1459c28c6d6bde73cf3f17e40f8d51a7e3abb27c02712"
 
   url "https://github.com/metalsharp/MetalSharp/releases/download/v#{version}/MetalSharp-#{version}-arm64.dmg"
   name "MetalSharp x86_64"
