@@ -1,6 +1,6 @@
 # MetalSharp Homebrew Tap
 
-Official Homebrew casks for [MetalSharp](https://github.com/metalsharp/MetalSharp), a macOS application for running Windows games through Wine and Metal translation, and the formula for [MetalCL](#metalcl).
+Official Homebrew casks for [MetalSharp](https://github.com/metalsharp/MetalSharp), a macOS application for running Windows games through Wine and Metal translation, for [Mast](#mast), and the formula for [MetalCL](#metalcl).
 
 ## Install
 
@@ -74,6 +74,25 @@ brew uninstall --cask metalsharp/tap/metalsharp
 Use the name of the cask you installed. Uninstalling removes the application but intentionally preserves
 user-owned MetalSharp data under `~/.metalsharp`.
 
+## Mast
+
+[Mast](https://github.com/metalsharp/mast) runs Windows programs and games on Macs with Apple silicon and macOS 15 or
+later. It is in early development.
+
+```bash
+brew install --cask metalsharp/tap/mast
+```
+
+The cask takes the build for your Mac: the Apple silicon one on macOS 27 and later, the one for Rosetta 2 on macOS 15 and
+26. It installs `Mast.app` in `/Applications` and the command `mast`. If you already have Mast from its disk image, add
+`--adopt` to let Homebrew take it over.
+
+Mast updates itself in the app. After an upgrade to macOS 27, `brew reinstall --cask metalsharp/tap/mast` changes to the
+Apple silicon build.
+
+`brew uninstall --cask metalsharp/tap/mast` keeps your games, saves and settings. With `--zap` the settings and the apps of
+your games go to the Trash too; what is installed inside Mast stays in `~/Library/Application Support/Mast/Containers`.
+
 ## MetalCL
 
 [MetalCL](https://github.com/metalsharp/MetalCL) is OpenCL 3.1 on Metal, in place of Apple's OpenCL 1.2, for Macs with
@@ -102,6 +121,9 @@ python3 scripts/update-cask.py --version 1.7.0 1.8.0
 ```
 
 `python3 scripts/update-cask.py --check` fails if any cask's version or checksum doesn't match its release.
+
+`Casks/mast.rb` tracks the latest `metalsharp/mast` release in the same workflow, and is written by
+`scripts/update-mast.py`, with `--check` too.
 
 `Formula/metalcl.rb` is updated by hand for each MetalCL release: its `url` and `sha256`, from the release's
 `SHA256SUMS.txt`.

@@ -29,7 +29,9 @@ jobs:
           done
 
       - name: Verify release metadata
-        run: python3 scripts/update-cask.py --check
+        run: |
+          python3 scripts/update-cask.py --check
+          python3 scripts/update-mast.py --check
         env:
           GITHUB_TOKEN: ${{ github.token }}
 

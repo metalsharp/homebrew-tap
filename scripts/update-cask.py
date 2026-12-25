@@ -33,6 +33,8 @@ TAG_RE = re.compile(r"^v(?P<version>\d+\.\d+\.\d+)$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 PINNED_NAME_RE = re.compile(r"^metalsharp(?P<fex>-fex)?@(?P<version>\d+\.\d+\.\d+)\.rb$")
 LATEST = ("metalsharp", "metalsharp-x86_64", "metalsharp-fex")
+# scripts/update-mast.py writes this one.
+OTHERS = ("mast",)
 
 # Releases are Developer ID signed and notarized from 0.72.0 on, so a cask installs them as released, with no
 # quarantine attributes to clear. Pinned casks start at 1.0.0.
@@ -265,7 +267,7 @@ def main() -> int:
     if args.check:
         releases: dict[str, tuple[str, str, str | None]] = {version: (version, sha256, fex_sha256)}
         for path in sorted(CASKS.glob("*.rb")):
-            if path.stem in LATEST:
+            if path.stem in LATEST + OTHERS:
                 continue
             match = PINNED_NAME_RE.fullmatch(path.name)
             if not match:
