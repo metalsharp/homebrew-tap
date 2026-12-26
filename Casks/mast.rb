@@ -1,8 +1,8 @@
 cask "mast" do
-  version "1.0.0"
+  version "1.0.1"
 
   on_tahoe :or_older do
-    sha256 "81a13705e8c183418e80e6022cdedd1aadc375263a348a36985ed47825ee58ff"
+    sha256 "115e10840442f0ef284d839e2fd4f7fd55e4952a20c741d3871abe3bafd02ec9"
 
     url "https://github.com/metalsharp/mast/releases/download/v#{version}/Mast-#{version}-x86_64.dmg"
 
@@ -11,7 +11,7 @@ cask "mast" do
     end
   end
   on_golden_gate :or_newer do
-    sha256 "5ff6623dd8c93d78eae41b2927006786a0345f917fe2b73e1a7e685d038386c0"
+    sha256 "37b82fa2d2994a9a92926b8e0e585a450b323c1d56b2781814eead4084960f08"
 
     url "https://github.com/metalsharp/mast/releases/download/v#{version}/Mast-#{version}-arm64.dmg"
   end
